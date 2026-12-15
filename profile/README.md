@@ -51,7 +51,7 @@ export LLM_API_KEY=your_api_key
 | [**`omnicoreagent`**](https://github.com/omnirexflora-labs/omnicoreagent) | **Flagship runtime & Python SDK** — includes the CLI (`omnicoreagent`), REST/SSE server (`omniserve`), Harbor benchmark adapter, and production proving apps ([`apps/steward`](https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/steward), [`apps/support_desk`](https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/support_desk)). |
 | [**`fpcl-paper`**](https://github.com/omnirexflora-labs/fpcl-paper) & [**`fpcl-benchmarks`**](https://github.com/omnirexflora-labs/fpcl-benchmarks) | **Research & reproducibility proof** — Policy-Constrained Financial Execution for Autonomous Agents (FPCL). |
 
-> **Consolidation note:** Standalone vector-memory extraction ([`omnimemory`](https://github.com/omnirexflora-labs/omnimemory)) is archived in favor of workspace-native, trace-backed memory inside `omnicoreagent`. Event-stream trigger primitives from [`OmniDaemon`](https://github.com/omnirexflora-labs/OmniDaemon) are being folded directly into `omnicoreagent` so scheduled, manual, and event-driven agents run under one governed runtime.
+> **Consolidation note:** Both [`omnimemory`](https://github.com/omnirexflora-labs/omnimemory) and [`OmniDaemon`](https://github.com/omnirexflora-labs/OmniDaemon) are now archived. Event-driven Redis Streams triggers (`omnicoreagent[events]`) and governed, crash-safe background execution live under one unified runtime inside **`omnicoreagent`**.
 
 ---
 
