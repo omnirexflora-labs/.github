@@ -1,88 +1,58 @@
-> **Open-source infrastructure for production-ready, event-driven autonomous AI systems.**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/omnirexflora-labs/omnicoreagent/main/assets/brand/omnicoreagent-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/omnirexflora-labs/omnicoreagent/main/assets/brand/omnicoreagent-logo-light.svg" alt="OmniCoreAgent" width="420"/>
+  </picture>
+</p>
 
-[![GitHub](https://img.shields.io/badge/GitHub-Organization-black?style=flat-square&logo=github)](https://github.com/omnirexflora-labs/)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-[![Open Source](https://img.shields.io/badge/Open%20Source-Yes-green?style=flat-square)](https://opensource.org)
-[![Production](https://img.shields.io/badge/Production-Ready-success?style=flat-square)](https://www.linkedin.com/company/santry/)
-[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square&logo=python)](https://www.python.org/)
+<p align="center">
+  <strong>OmniCoreAgent: The Python runtime for unattended, governed agents</strong><br />
+  <em>Policy-checked before every action, idempotency-safe across crashes, and trace-backed for continuous learning.</em>
+</p>
 
----
-
-We build the foundational runtime, memory, and orchestration layers required to run AI agents as reliable, distributed systems — not demos or chatbots.
-
-Our focus is on:
-- Event-driven execution
-- Multi-agent coordination
-- Persistent memory
-- Horizontal scalability
-- Production reliability
-
-All components are modular, framework-agnostic, and designed to operate independently or as a unified stack.
+<p align="center">
+  <a href="https://github.com/omnirexflora-labs/omnicoreagent"><img src="https://img.shields.io/badge/Flagship-OmniCoreAgent-black?style=flat-square&logo=github" alt="OmniCoreAgent"></a>
+  <a href="https://docs-omnicoreagent.omnirexfloralabs.com/docs"><img src="https://img.shields.io/badge/Docs-Read-blue?style=flat-square" alt="Docs"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.12+-blue?style=flat-square&logo=python" alt="Python 3.12+"></a>
+  <a href="https://github.com/omnirexflora-labs/omnicoreagent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"></a>
+</p>
 
 ---
 
-## Projects
-
-### OmniCore Agent
-Autonomous AI agent framework for reasoning, tool use, routing, and workflow orchestration.
-
-- Model-agnostic (via LiteLLM)
-- Multi-agent patterns (routing, parallel, sequential)
-- MCP + local tool support
-- Streaming and background execution
-- Production-proven in real workloads
-
-→ https://github.com/omnirexflora-labs/omnicoreagent
-
----
-
-### OmniDaemon (Public Beta)
-Event-driven runtime engine that turns agents into scalable, distributed systems.
-
-- Framework-agnostic runtime
-- Redis Streams event bus
-- Consumer groups and horizontal scaling
-- Retries, DLQs, and observability built-in
-
-→ https://github.com/omnirexflora-labs/OmniDaemon
-
----
-
-### OmniMemory (Alpha v0.0.1)
-Persistent, framework-agnostic memory layer for AI agents.
-
-- Cross-session memory persistence
-- Hybrid retrieval (semantic + keyword + metadata)
-- Multi-tenant isolation
-- Redis, PostgreSQL, MongoDB, SQLite backends
-- Vector DB integrations (Qdrant, ChromaDB, MongoDB Atlas)
-
-→ https://github.com/omnirexflora-labs/omnimemory
-
----
-
-## Installation
+## Install
 
 ```bash
-uv add omnicoreagent
-uv add omnidaemon
-uv add omnimemory
-````
+pip install omnicoreagent            # Python 3.12–3.14
+export LLM_API_KEY=your_api_key
+```
+
+[Quickstart](https://docs-omnicoreagent.omnirexfloralabs.com/docs/getting-started/quickstart) ·
+[Docs](https://docs-omnicoreagent.omnirexfloralabs.com/docs) ·
+[Production Proving](https://github.com/omnirexflora-labs/omnicoreagent/blob/main/engineering/validation/production-proving.md) ·
+[How It Compares](https://docs-omnicoreagent.omnirexfloralabs.com/docs/comparison)
 
 ---
 
-## Design Principles
+## One Runtime, Four Layers
 
-* Event-driven by default
-* Framework-agnostic
-* Production-first
-* Modular and composable
-* Open-source, MIT licensed
+| Layer | What it gives you |
+| --- | --- |
+| **Harness** | Native tool loop, MCP client, Monty code mode (`run_code`), workspace, skills, sub-agents, and worker profiles. |
+| **Control** | Pre-action policies (`allow`, `ask`, `deny`), human approvals, pre-call dollar/token budgets, and isolated sandboxes (Docker, E2B, Modal, Daytona, Vercel). |
+| **Durability** | Checkpointed runs that pause for approvals or top-ups, survive process crashes without re-running non-idempotent side effects, and run as background workers or `OmniServe` replicas. |
+| **Evidence** | Full step-by-step trajectories, redacted by default, OTLP/LangSmith/Opik/JSONL export, delayed `record_outcome` rewards, and `training_records` for evaluation and RL/fine-tuning. |
+
+---
+
+## Repositories
+
+| Repository | Role |
+| --- | --- |
+| [**`omnicoreagent`**](https://github.com/omnirexflora-labs/omnicoreagent) | **Flagship runtime & Python SDK** — includes the CLI (`omnicoreagent`), REST/SSE server (`omniserve`), Harbor benchmark adapter, and production proving apps ([`apps/steward`](https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/steward), [`apps/support_desk`](https://github.com/omnirexflora-labs/omnicoreagent/tree/main/apps/support_desk)). |
+| [**`fpcl-paper`**](https://github.com/omnirexflora-labs/fpcl-paper) & [**`fpcl-benchmarks`**](https://github.com/omnirexflora-labs/fpcl-benchmarks) | **Research & reproducibility proof** — Policy-Constrained Financial Execution for Autonomous Agents (FPCL). |
+
+> **Consolidation note:** Standalone vector-memory extraction ([`omnimemory`](https://github.com/omnirexflora-labs/omnimemory)) is archived in favor of workspace-native, trace-backed memory inside `omnicoreagent`. Event-stream trigger primitives from [`OmniDaemon`](https://github.com/omnirexflora-labs/OmniDaemon) are being folded directly into `omnicoreagent` so scheduled, manual, and event-driven agents run under one governed runtime.
 
 ---
 
-## Architecture
-
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for a high-level system overview.
-
----
+Built by [Abiola Adeshina](https://github.com/Abiorh001) ([@abiorhmangana](https://x.com/abiorhmangana)) · [omnirexfloralabs.com](https://omnirexfloralabs.com)
